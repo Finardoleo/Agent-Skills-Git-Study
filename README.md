@@ -22,7 +22,13 @@ GitSkills challenge call:
 - **Theme 3, Q1** ("How concentrated is reuse: a long tail of rarely copied contents, or a small set of widely copied templates?"): RQ3 measures reuse concentration for Git-related skills and how often they are copied.
 
 ## Data
+
+### Full dataset (used for all reported results)
 GitSkills dataset, version 1.0.0 (collected July 2026, published August 10, 2026).
 DOI: 10.5281/zenodo.21875637
 File: agent_skills_release.db (SQLite, 44.4 GB)
 MSR 2027 Mining Challenge.
+
+### Development sample (used only for prototyping)
+Sample released with the GitSkills dataset: https://github.com/giuseppedestefanis/gitskills-sample
+Used to develop and debug the analysis scripts. No result reported in this study comes from the sample.
