@@ -1,0 +1,13 @@
+data/raw/*
+data/interim/*
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+
+*.db
+*.sqlite
+*.parquet
+
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
