@@ -5,6 +5,17 @@ Characterize how developers write agent skills (SKILL.md files) that
 instruct AI coding agents to perform Git tasks, and assess how these
 skills handle risky Git operations.
 
+## Scope
+Skills are grouped by how they relate to Git:
+
+- **Git core**: skills that instruct the agent to run Git commands
+  (e.g., commit, branch, rebase, reset). This is the population for RQ2.
+- **GitHub platform**: skills about the GitHub platform (issues, pull
+  requests, Actions, `gh` CLI) that do not instruct Git commands. Considered
+  for RQ1 as a separate category, excluded from RQ2.
+
+Do take note a skill may belong to both groups. 
+
 ## Research questions
 - RQ1. What Git-related tasks do developers codify in agent skills (e.g., commit, commit messages, push)? 
 - RQ2. How many Git-related skills instruct potentially destructive
