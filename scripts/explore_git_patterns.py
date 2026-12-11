@@ -16,7 +16,6 @@ GIT_CMD = re.compile(
     r"\bgit\s+(add|commit|push|pull|fetch|clone|checkout|switch|branch|"
     r"merge|rebase|reset|restore|revert|stash|status|diff|log|tag|"
     r"cherry-pick|clean)\b",
-    re.IGNORECASE,
 )
 
 con = sqlite3.connect(DB)
