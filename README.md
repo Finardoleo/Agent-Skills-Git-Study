@@ -76,3 +76,6 @@ MSR 2027 Mining Challenge.
 ### Development sample (used only for prototyping)
 Sample released with the GitSkills dataset: https://github.com/giuseppedestefanis/gitskills-sample
 Used to develop and debug the analysis scripts. No result reported in this study comes from the sample.
+
+## Use of AI assistance
+Generative AI was used during this work for drafting analysis scripts and discussing methodology. The research questions, definitions and interpretation of results are the author's responsibility.
