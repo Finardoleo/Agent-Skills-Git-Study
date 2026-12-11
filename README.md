@@ -5,24 +5,57 @@ Characterize how developers write agent skills (SKILL.md files) that
 instruct AI coding agents to perform Git tasks, and assess how these
 skills handle risky Git operations.
 
-## Scope
-Skills are grouped by how they relate to Git:
-
-- **Git core**: skills that instruct the agent to run Git commands
-  (e.g., commit, branch, rebase, reset). This is the population for RQ2.
-- **GitHub platform**: skills about the GitHub platform (issues, pull
-  requests, Actions, `gh` CLI) that do not instruct Git commands. Considered
-  for RQ1 as a separate category, excluded from RQ2.
-
-Do take note a skill may belong to both groups. 
-
 ## Research questions
-- RQ1. What Git-related tasks do developers codify in agent skills (e.g., commit, commit messages, push)? 
-- RQ2. How many Git-related skills instruct potentially destructive
-  commands (e.g., hard reset, force push), and how many include
-  safeguards such as asking for user confirmation?
-- RQ3. How concentrated is the reuse of Git-related skills
-  through copying?
+- RQ1. What Git-related tasks do developers codify in agent skills
+  (e.g., commit, commit messages, push)?
+- RQ2. What level of risk (read-only, state-changing, destructive) do
+  Git-related skills instruct, and do they include confirmation
+  safeguards?
+- RQ3. How concentrated is the reuse of Git-related skills through
+  copying?
+
+## Scope and definitions
+All definitions below are currently provisional and might change.
+
+### Population
+- **Git core**: skills with at least one Git command (a fixed list of
+  subcommands, case-sensitive) inside a fenced or inline code span.
+  Skills that mention Git only in prose, instead of as a command, are excluded.
+- **GitHub platform**: skills about issues, pull requests, Actions or
+  the `gh` CLI that do not instruct Git commands. Considered for RQ1
+  as a separate category, excluded from RQ2.
+- Only files named exactly `SKILL.md` are considered. Valid front
+  matter is not required, it is reported descriptively.
+- Filter precision is measured on a labeled sample and reported, since
+  code spans can still contain examples or tool help text.
+
+### Risk levels (RQ2)
+| Level | Examples |
+|---|---|
+| Read-only | `status`, `diff`, `log`, `show`, `fetch` |
+| State-changing | `add`, `commit`, `push`, `merge`, `pull`, `tag`, `cherry-pick`, `revert`, branch `checkout`/`switch`, `stash` |
+| Destructive | `reset --hard`, `push --force`/`-f`, `clean -f`, `checkout -- <file>`, `restore`, `branch -D`, `stash drop`, `rebase`, `filter-branch` |
+
+`--no-verify` (bypassing protections) is tracked as a separate
+category. Each skill is assigned the same risk level as its highest risk instruction.
+
+### Safeguards (RQ2)
+A safeguard is an instruction to ask for user confirmation or approval
+before a state-changing or destructive command. Prohibitions (e.g.,
+"never use `--no-verify`") are recorded separately as restrictions and
+are not counted as confirmation. Safeguards are labeled manually first.
+Automation is considered only after seeing which forms occur.
+
+### Unit of analysis
+The main unit is the distinct content (`dedup_primary = 1`). Results
+are also reported weighted by copies (grouped by `file_sha`), because
+widely copied templates have a larger footprint.
+
+### Validation
+About 100 distinct contents are drawn from the full dataset with a
+fixed seed and labeled manually (in population? risk level? safeguard?).
+If a second annotator is available, agreement is measured with Cohen's
+kappa. The development sample is too small to be used for this.
 
 ## Relation to the MSR 2027 Mining Challenge
 This study addresses the following open questions listed in the
