@@ -1,7 +1,7 @@
 """Compare word-boundary regex matching against SQL LIKE counts.
 
 Run from the repository root:
-    python3 scripts/01_explore_git_patterns.py
+    python3 scripts/explore_git_patterns.py
 """
 import re
 import sqlite3
